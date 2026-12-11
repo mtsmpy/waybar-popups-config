@@ -1,0 +1,67 @@
+* {
+    font-family: "JetBrainsMono NF", "monospace";
+    font-size: 13px;
+}
+
+/* Окно центра уведомлений */
+.control-center {
+    background: #181825;
+    border: 2px solid #89b4fa;
+    border-radius: 4px;
+    padding: 12px;
+}
+
+.widget-title {
+    color: #89b4fa;
+    font-weight: bold;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    margin-bottom: 10px;
+}
+
+.widget-title button {
+    background: transparent;
+    color: #eeeeee;
+    border: 1px solid #89b4fa;
+    border-radius: 2px;
+    padding: 2px 8px;
+}
+
+.widget-title button:hover {
+    background: #89b4fa;
+    color: #181825;
+}
+
+/* Всплывающие уведомления (тосты на экране) теперь непрозрачные */
+.notification {
+    background: #181825;
+    border: 1px solid #89b4fa;
+    border-radius: 4px;
+    padding: 10px;
+    margin: 6px 0px;
+}
+
+.notification.critical {
+    border: 2px solid #ff5555;
+}
+
+.notification-content .summary {
+    color: #89b4fa;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.notification-content .body {
+    color: #eeeeee;
+    font-size: 12px;
+}
+
+.close-button {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.4);
+    border-radius: 2px;
+}
+
+.close-button:hover {
+    color: #ff5555;
+}

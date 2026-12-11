@@ -1,0 +1,125 @@
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-weight: bold;
+    font-size: 13px;
+    border: none;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #111111;
+    color: #eeeeee;
+    border-radius: 8px;
+}
+
+.modules-left {
+    margin-left: 50px;
+}
+
+.modules-right {
+    margin-right: 50px;
+}
+
+#clock, 
+#network, 
+#temperature, 
+#workspaces, 
+#cpu,                 
+#memory,               
+#language,
+#custom-notification,
+#custom-power, 
+#custom-backlight_down,
+#custom-backlight_up,
+#custom-distro,
+#battery,              
+#pulseaudio,           
+#bluetooth,            
+{
+    background: transparent;
+    color: #eeeeee;
+    border: none;
+    padding: 2px 10px;
+    margin: 0;
+    transition: all 0.3s ease-out;
+}
+
+#clock:hover,
+#network:hover,
+#temperature:hover,
+#cpu:hover,
+#memory:hover,
+#language:hover,
+#custom-notification:hover,
+#custom-power:hover,
+#custom-backlight_down:hover,
+#custom-backlight_up:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+#custom-distro {
+    font-size: 18px;
+    padding: 2px 12px;
+}
+
+#custom-distro.cachyos {
+    color: #00d4aa;
+    font-size: 15px;
+}
+
+#group-system-info {
+    padding: 0; 
+}
+
+#group-system-info .drawer-children,
+#group-system-info > * {
+    padding-left: 5px; 
+}
+
+#group-system-info:hover #battery,
+#group-system-info:hover #pulseaudio,
+#group-system-info:hover #bluetooth,
+#group-system-info:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+/* Модуль воркспейсов */
+#workspaces {
+    background: rgba(255, 255, 255, 0.05); 
+    border-radius: 10px;
+    margin: 4px 15px; 
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #eeeeee;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+    background: #89b4fa;
+    color: #111111;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Цвета модулей */
+#language { color: #f9e2af; }
+#custom-notification { color: #89b4fa; }
+#cpu { color: #cba6f7; }         
+#memory { color: #a6e3a1; }      
+#temperature { color: #f5c2e7; } 
+#network { color: #89b4fa; }
+#battery { color: #a6e3a1; }
+#custom-power { color: #e74c3c; } 
+
+#custom-backlight_down:hover, 
+#custom-backlight_up:hover, 
+#custom-power:hover,
+#network:hover {
+    background: rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,120 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 35,
+    "exclusive": true,
+    "spacing": 0,
+    "margin-top": 8,
+    "margin-bottom": 8,
+    "margin-left": 10,
+    "margin-right": 10,
+    "modules-left": [
+        "custom/distro",
+        "custom/backlight_down",
+        "custom/backlight_up",
+        "clock",
+        "network"
+    ],
+    "modules-center": [
+        "hyprland/workspaces"
+    ],
+    "modules-right": [
+        "hyprland/language",
+        "cpu",
+        "memory",
+        "temperature",
+        "group/system-info",
+        "custom/notification",
+        "custom/power"
+    ],
+    "group/system-info": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 500,
+            "children-class": "drawer-children",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "battery",
+            "pulseaudio",
+            "bluetooth"
+        ]
+    },
+    "custom/distro": {
+        "exec": "~/.config/waybar/scripts/distro-icon.sh",
+        "return-type": "json",
+        "interval": "once",
+        "tooltip": true
+    },
+    "hyprland/language": {
+        "format": "󰌌 {}",
+        "format-en": "US",
+        "format-ru": "RU"
+    },
+    "custom/notification": {
+        "format": "󰂚",
+        "on-click": "swaync-client -t -sw",
+        "tooltip": false
+    },
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 2,
+        "tooltip": true
+    },
+    "memory": {
+        "format": " {used}GB",
+        "interval": 10,
+        "tooltip": true,
+        "tooltip-format": "Used: {used}GB\nAvailable: {avail}GB\nTotal: {total}GB"
+    },
+    "custom/backlight_down": {
+        "format": "󰃞",
+        "on-click": "brightnessctl set 5%-",
+        "tooltip": false
+    },
+    "custom/backlight_up": {
+        "format": "󰃠",
+        "on-click": "brightnessctl set +5%",
+        "tooltip": false
+    },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "disable-scroll": true,
+        "all-outputs": true
+    },
+    "network": {
+        "format-wifi": " {essid}",
+        "format-ethernet": "󰈀 {ifname}",
+        "format-disconnected": "󰖪 off",
+        "on-click": "nm-connection-editor"
+    },
+    "temperature": {
+        "critical-threshold": 80,
+        "format": " {temperatureC}°C"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol"
+    },
+    "bluetooth": {
+        "format": " {status}",
+        "format-disabled": " off",
+        "on-click": "blueman-manager"
+    },
+    "battery": {
+        "format": "{icon} {capacity}%",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "clock": {
+        "format": "{:%H:%M  |  %d %b}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+    "custom/power": {
+        "format": "",
+        "on-click": "wlogout"
+    }
+}
