@@ -1,125 +1,417 @@
 * {
-    font-family: "JetBrainsMono Nerd Font";
-    font-weight: bold;
-    font-size: 13px;
+    font-family: "Adwaita Sans";
+    font-weight: 300;
+    font-style: normal;
+    font-size: 11px;
+    color: #ffffff;
     border: none;
     min-height: 0;
 }
 
 window#waybar {
-    background: #111111;
-    color: #eeeeee;
-    border-radius: 8px;
-}
-
-.modules-left {
-    margin-left: 50px;
-}
-
-.modules-right {
-    margin-right: 50px;
-}
-
-#clock, 
-#network, 
-#temperature, 
-#workspaces, 
-#cpu,                 
-#memory,               
-#language,
-#custom-notification,
-#custom-power, 
-#custom-backlight_down,
-#custom-backlight_up,
-#custom-distro,
-#battery,              
-#pulseaudio,           
-#bluetooth
-{
     background: transparent;
-    color: #eeeeee;
     border: none;
-    padding: 2px 10px;
-    margin: 0;
-    transition: all 0.3s ease-out;
 }
 
-#clock:hover,
-#network:hover,
-#temperature:hover,
-#cpu:hover,
-#memory:hover,
-#language:hover,
-#custom-notification:hover,
-#custom-power:hover,
-#custom-backlight_down:hover,
-#custom-backlight_up:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
+/* Section containers stay invisible; each module below is its own glass pill. */
+.modules-left {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+.modules-center {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+.modules-right {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
 }
 
-#custom-distro {
-    font-size: 18px;
-    padding: 2px 12px;
+#custom-launcher {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
 }
-
-#custom-distro.cachyos {
-    color: #00d4aa;
-    font-size: 15px;
+#battery {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
 }
-
-#group-system-info {
-    padding: 0; 
+#cpu {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
 }
-
-#group-system-info .drawer-children,
-#group-system-info > * {
-    padding-left: 5px; 
+#memory {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
 }
-
-#group-system-info:hover #battery,
-#group-system-info:hover #pulseaudio,
-#group-system-info:hover #bluetooth,
-#group-system-info:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
-}
-
-/* Модуль воркспейсов */
 #workspaces {
-    background: rgba(255, 255, 255, 0.05); 
-    border-radius: 10px;
-    margin: 4px 15px; 
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+#clock {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+#pulseaudio {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+#bluetooth {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+#network {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+#language {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+#temperature {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+#custom-notification {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+#custom-power {
+    background: rgba(12, 13, 16, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 999px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding: 3px 11px;
+    margin: 0 4px;
+    min-height: 25px;
+    transition: background 180ms ease-out,
+                border-color 180ms ease-out,
+                padding 180ms ease-out,
+                min-height 180ms ease-out,
+                margin 180ms ease-out;
+}
+
+#custom-launcher {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+#custom-notification {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+#custom-power {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+#custom-launcher {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+}
+
+#clock {
+    font-size: 12px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+#workspaces {
+    padding: 2px 5px;
 }
 
 #workspaces button {
-    padding: 0 10px;
-    color: #eeeeee;
-    transition: all 0.2s ease;
+    background: transparent;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0 8px;
+    margin: 0 1px;
+    transition: background 180ms ease-out,
+                color 180ms ease-out,
+                padding 180ms ease-out,
+                margin 180ms ease-out;
 }
 
 #workspaces button.active {
-    background: #89b4fa;
-    color: #111111;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
 }
 
 #workspaces button:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
 }
 
-/* Цвета модулей */
-#language { color: #f9e2af; }
-#custom-notification { color: #89b4fa; }
-#cpu { color: #cba6f7; }         
-#memory { color: #a6e3a1; }      
-#temperature { color: #f5c2e7; } 
-#network { color: #89b4fa; }
-#battery { color: #a6e3a1; }
-#custom-power { color: #e74c3c; } 
-
-#custom-backlight_down:hover, 
-#custom-backlight_up:hover, 
-#custom-power:hover,
+#custom-launcher:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#battery:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#cpu:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#memory:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#workspaces:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#clock:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#pulseaudio:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#bluetooth:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
 #network:hover {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#language:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#temperature:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#custom-notification:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+#custom-power:hover {
+    background: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.13);
+}
+
+/* Subtle Dock-like magnification using GTK-supported size transitions. */
+#battery:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#cpu:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#memory:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#workspaces:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#clock:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#pulseaudio:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#bluetooth:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#network:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#language:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#temperature:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#custom-notification:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#custom-power:hover {
+    padding: 5px 13px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+
+#custom-launcher:hover {
+    min-width: 46px;
+    min-height: 42px;
+}
+
+#custom-notification:hover {
+    padding: 5px 12px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+#custom-power:hover {
+    padding: 5px 12px;
+    margin: 0 3px;
+    min-height: 29px;
+}
+
+#workspaces button:hover {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+tooltip {
+    background: rgba(14, 15, 18, 0.82);
+    color: #f4f4f4;
+    border: 1px solid rgba(255, 255, 255, 0.075);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+}
+
+tooltip label {
+    color: #f4f4f4;
+    padding: 4px;
 }
