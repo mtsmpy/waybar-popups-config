@@ -34,7 +34,7 @@ window#waybar {
 #custom-distro,
 #battery,              
 #pulseaudio,           
-#bluetooth,            
+#bluetooth
 {
     background: transparent;
     color: #eeeeee;
