@@ -1,30 +1,69 @@
-# Waybar + popups (Hyprland / Arch)
+# Waybar + menús emergentes (Hyprland / Arch)
 
-Barra Waybar y ventanas de notificaciones y energía (SwayNC y wlogout), empaquetadas para instalarse en Arch Linux o CachyOS. Waybar usa una barra transparente con módulos separados en píldoras semitransparentes y conserva la distribución de la configuración de escritorio. La apariencia no depende de Pywal.
+Configuración de Waybar con fondo transparente y módulos en píldoras separadas. Incluye menús emergentes propios para volumen, Bluetooth y Wi-Fi, además de SwayNC para notificaciones y wlogout para cerrar sesión, suspender o apagar.
 
 ## Requisitos
 
-El instalador usa `pacman` y `sudo` para instalar los paquetes que falten: `waybar`, `swaync`, `wlogout`, `swaylock`, `brightnessctl`, `networkmanager`, `network-manager-applet`, `pavucontrol`, `blueman`, `bluez`, `quickshell`, `fuzzel`, `jq`, `python` y `ttf-jetbrains-mono-nerd`. Se requiere Hyprland y NetworkManager; Bluetooth necesita que el servicio BlueZ esté activo.
+- Arch Linux o CachyOS con Hyprland.
+- Conexión a internet durante la instalación.
+- El instalador usa `pacman` y `sudo` para instalar los paquetes que falten: Waybar, Quickshell, SwayNC, wlogout, NetworkManager, BlueZ, Fuzzel, Kitty, btop y las fuentes y utilidades necesarias.
 
 ## Instalar
 
-Clona o descarga este directorio y ejecuta:
+Clona el repositorio y ejecuta el instalador:
 
 ```sh
-cd waybar-popups-dotfiles
+git clone https://github.com/mtsmpy/waybar-popups-config.git
+cd waybar-popups-config
 ./install.sh
 ```
 
-El instalador copia las configuraciones a `~/.config/{waybar,swaync,wlogout}` y el shell de los menús a `~/.config/quickshell/waybar-popups`, sin reemplazar otra instalación de Quickshell. Waybar incluye `config` y `config.jsonc` sincronizados para cubrir ambas formas de inicio, además de los scripts de los accesos de red, Bluetooth y volumen. Si ya existe alguna carpeta administrada, primero crea una copia con fecha junto a ella. No modifica la configuración de Hyprland ni agrega el inicio automático.
+El instalador solicita `sudo` si faltan paquetes. Antes de reemplazar configuraciones existentes, guarda una copia con fecha. Instala los menús de Quickshell en `~/.config/quickshell/waybar-popups` sin sobrescribir otras configuraciones de Quickshell.
 
-Después de instalar, inicia `waybar` y `swaync` desde tu configuración de Hyprland o una terminal dentro de la sesión. Los menús propios de volumen, Bluetooth y Wi-Fi vienen incluidos y Quickshell se inicia al pulsar el módulo; no hace falta añadir una línea de inicio a Hyprland. Wi-Fi necesita NetworkManager y Bluetooth necesita el servicio BlueZ activo. El botón de energía abre wlogout; requiere `systemd` para las acciones de apagar, reiniciar y suspender. El bloqueo usa swaylock.
+## Iniciar Waybar y SwayNC
 
-## Descargar como ZIP
+Para probarlos dentro de una sesión de Hyprland, abre una terminal y ejecuta `waybar`; en otra terminal ejecuta `swaync`. Para iniciarlos automáticamente en cada sesión, agrega estas líneas a la configuración de Hyprland:
 
-Desde GitHub: abre el repositorio, selecciona **Code → Download ZIP**, descomprime y ejecuta el instalador desde esta carpeta.
+```ini
+exec-once = waybar
+exec-once = swaync
+```
+
+Quickshell se inicia automáticamente al pulsar los módulos de volumen, Bluetooth o Wi-Fi; no hace falta añadirlo a Hyprland.
+
+## Usar los menús emergentes
+
+Pulsa el módulo correspondiente en Waybar:
+
+- **Volumen:** cambia el nivel, silencia el audio y selecciona un dispositivo de salida.
+- **Bluetooth:** activa o desactiva Bluetooth, busca dispositivos y permite conectarlos.
+- **Wi-Fi:** activa o desactiva la radio, busca redes y permite conectarse o desconectarse.
+
+Wi-Fi requiere que NetworkManager esté funcionando. Bluetooth requiere que BlueZ esté funcionando. Si esos servicios no están activos, puedes iniciarlos así:
+
+```sh
+sudo systemctl enable --now NetworkManager.service
+sudo systemctl enable --now bluetooth.service
+```
+
+El icono de notificaciones abre SwayNC. El icono de energía abre wlogout.
+
+## Actualizar una instalación existente
+
+Desde la carpeta clonada:
+
+```sh
+git pull
+./install.sh
+```
+
+Después reinicia Waybar o vuelve a iniciar sesión en Hyprland para cargar los cambios.
 
 ## Personalizar
 
-Edita `config/waybar/config` y `config/waybar/style.css`. Las ventanas emergentes se configuran en `config/swaync/` y `config/wlogout/`. Para desinstalar, elimina esas tres carpetas de `~/.config`; restaura la copia `*.backup-*` si quieres recuperar una configuración anterior.
+- `config/waybar/config` y `config/waybar/config.jsonc`: módulos, distribución y acciones de Waybar. Mantén ambos archivos sincronizados.
+- `config/waybar/style.css`: transparencia, píldoras, espaciado y tipografía.
+- `config/quickshell/waybar-popups/`: apariencia y lógica de los menús emergentes.
+- `config/swaync/` y `config/wlogout/`: notificaciones y menú de energía.
 
-El indicador de la izquierda abre Fuzzel. El diseño usa píldoras individuales con fondo translúcido y conserva el espaciado y la posición de los módulos.
+El indicador de la izquierda abre Fuzzel. Para recuperar una configuración anterior, usa la copia `*.backup-*` que creó el instalador.

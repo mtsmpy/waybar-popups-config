@@ -14,7 +14,7 @@ if [[ ! -x "$(command -v pacman || true)" ]]; then
     exit 1
 fi
 
-packages=(waybar swaync wlogout swaylock brightnessctl networkmanager network-manager-applet pavucontrol blueman bluez quickshell fuzzel jq python ttf-jetbrains-mono-nerd)
+packages=(waybar swaync wlogout swaylock brightnessctl networkmanager network-manager-applet pavucontrol blueman bluez quickshell fuzzel kitty btop jq python ttf-jetbrains-mono-nerd)
 missing=()
 for package in "${packages[@]}"; do
     pacman -Q "$package" >/dev/null 2>&1 || missing+=("$package")

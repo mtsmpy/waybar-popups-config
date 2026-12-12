@@ -63,7 +63,6 @@
   "clock": {
     "format": "{:%H:%M}",
     "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>",
-    "on-click": "hyprctl dispatch global caelestia:dashboard"
   },
   "pulseaudio": {
     "format": "<span font_desc='JetBrainsMono Nerd Font 8'>{icon}</span> {volume}%",
@@ -112,6 +111,6 @@
   "custom/power": {
     "format": "  <span font_desc='JetBrainsMono Nerd Font 8'>󰐥</span>  ",
     "tooltip": false,
-    "on-click": "hyprctl dispatch global caelestia:session"
+    "on-click": "wlogout"
   }
 }
