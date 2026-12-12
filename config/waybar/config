@@ -1,120 +1,138 @@
 {
-    "layer": "top",
-    "position": "top",
-    "height": 35,
-    "exclusive": true,
-    "spacing": 0,
-    "margin-top": 8,
-    "margin-bottom": 8,
-    "margin-left": 10,
-    "margin-right": 10,
-    "modules-left": [
-        "custom/distro",
-        "custom/backlight_down",
-        "custom/backlight_up",
-        "clock",
-        "network"
-    ],
-    "modules-center": [
-        "hyprland/workspaces"
-    ],
-    "modules-right": [
-        "hyprland/language",
-        "cpu",
-        "memory",
-        "temperature",
-        "group/system-info",
-        "custom/notification",
-        "custom/power"
-    ],
-    "group/system-info": {
-        "orientation": "horizontal",
-        "drawer": {
-            "transition-duration": 500,
-            "children-class": "drawer-children",
-            "transition-left-to-right": false
-        },
-        "modules": [
-            "battery",
-            "pulseaudio",
-            "bluetooth"
-        ]
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "exclusive": true,
+  "spacing": 0,
+  "margin-top": 6,
+  "margin-bottom": 0,
+  "margin-left": 12,
+  "margin-right": 12,
+
+  "modules-left": [
+    "custom/launcher",
+    "battery",
+    "cpu",
+    "memory",
+    "hyprland/workspaces"
+  ],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "pulseaudio",
+    "bluetooth",
+    "network",
+    "hyprland/language",
+    "temperature",
+    "custom/notification",
+    "custom/power"
+  ],
+
+  "custom/launcher": {
+    "format": "<span font_desc='JetBrainsMono Nerd Font 16'>&#8201;</span>",
+    "align": 0.5,
+    "justify": "center",
+    "tooltip": false,
+    "on-click": "fuzzel"
+  },
+
+  "battery": {
+    "bat": "BAT0",
+    "interval": 30,
+    "states": {"warning": 25, "critical": 10},
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8'>{icon}</span> {capacity}% · {time}",
+    "format-charging": "<span font_desc='JetBrainsMono Nerd Font 8'>{icon}</span> {capacity}% · {time}",
+    "format-full": "<span font_desc='JetBrainsMono Nerd Font 8'>{icon}</span> {capacity}%",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "tooltip-format": "{capacity}% · {timeTo}\n{power} W",
+    "on-click": "hyprctl dispatch global caelestia:dashboard"
+  },
+
+  "cpu": {
+    "interval": 3,
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8'></span>   {usage}%",
+    "tooltip": true,
+    "on-click": "kitty --title 'System monitor' -e btop"
+  },
+
+  "memory": {
+    "interval": 10,
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8'></span>   {used:0.2f} GiB",
+    "tooltip": true,
+    "tooltip-format": "Used {used:0.2f} / {total:0.2f} GiB\nAvailable {avail:0.2f} GiB",
+    "on-click": "kitty --title 'System monitor' -e btop"
+  },
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "persistent-workspaces": {
+      "1": [], "2": [], "3": [], "4": [], "5": [], "6": []
     },
-    "custom/distro": {
-        "exec": "~/.config/waybar/scripts/distro-icon.sh",
-        "return-type": "json",
-        "interval": "once",
-        "tooltip": true
-    },
-    "hyprland/language": {
-        "format": "󰌌 {}",
-        "format-en": "US",
-        "format-ru": "RU"
-    },
-    "custom/notification": {
-        "format": "󰂚",
-        "on-click": "swaync-client -t -sw",
-        "tooltip": false
-    },
-    "cpu": {
-        "format": " {usage}%",
-        "interval": 2,
-        "tooltip": true
-    },
-    "memory": {
-        "format": " {used}GB",
-        "interval": 10,
-        "tooltip": true,
-        "tooltip-format": "Used: {used}GB\nAvailable: {avail}GB\nTotal: {total}GB"
-    },
-    "custom/backlight_down": {
-        "format": "󰃞",
-        "on-click": "brightnessctl set 5%-",
-        "tooltip": false
-    },
-    "custom/backlight_up": {
-        "format": "󰃠",
-        "on-click": "brightnessctl set +5%",
-        "tooltip": false
-    },
-    "hyprland/workspaces": {
-        "format": "{name}",
-        "on-click": "activate",
-        "disable-scroll": true,
-        "all-outputs": true
-    },
-    "network": {
-        "format-wifi": " {essid}",
-        "format-ethernet": "󰈀 {ifname}",
-        "format-disconnected": "󰖪 off",
-        "on-click": "nm-connection-editor"
-    },
-    "temperature": {
-        "critical-threshold": 80,
-        "format": " {temperatureC}°C"
-    },
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-icons": {
-            "default": ["", "", ""]
-        },
-        "on-click": "pavucontrol"
-    },
-    "bluetooth": {
-        "format": " {status}",
-        "format-disabled": " off",
-        "on-click": "blueman-manager"
-    },
-    "battery": {
-        "format": "{icon} {capacity}%",
-        "format-icons": ["", "", "", "", ""]
-    },
-    "clock": {
-        "format": "{:%H:%M  |  %d %b}",
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
-    },
-    "custom/power": {
-        "format": "",
-        "on-click": "wlogout"
-    }
+    "on-click": "activate",
+    "disable-scroll": true,
+    "all-outputs": false,
+    "show-special": false
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>",
+    "on-click": "hyprctl dispatch global caelestia:dashboard"
+  },
+
+  "pulseaudio": {
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8'>{icon}</span> {volume}%",
+    "format-muted": "<span font_desc='JetBrainsMono Nerd Font 8'>󰖁</span> Muted",
+    "format-icons": {"default": ["󰕿", "󰖀", "󰕾"]},
+    "scroll-step": 5,
+    "on-click": "$HOME/.config/waybar/scripts/toggle-volume-popup.sh",
+    "on-click-right": "$HOME/.config/waybar/scripts/toggle-volume-popup.sh"
+  },
+
+  "bluetooth": {
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8'>󰂯</span> {status}",
+    "format-disabled": "<span font_desc='JetBrainsMono Nerd Font 8'>󰂲</span> Off",
+    "format-off": "<span font_desc='JetBrainsMono Nerd Font 8'>󰂲</span> Off",
+    "format-on": "<span font_desc='JetBrainsMono Nerd Font 8'>󰂯</span> On",
+    "format-connected": "<span font_desc='JetBrainsMono Nerd Font 8'>󰂱</span> {device_alias}",
+    "tooltip-format": "{device_enumerate}",
+    "on-click": "$HOME/.config/waybar/scripts/toggle-bluetooth-popup.sh",
+    "on-click-right": "$HOME/.config/waybar/scripts/toggle-bluetooth-popup.sh"
+  },
+
+  "network": {
+    "format-wifi": "<span font_desc='JetBrainsMono Nerd Font 8'>󰖩</span>   {essid}",
+    "format-ethernet": "<span font_desc='JetBrainsMono Nerd Font 8'>󰈀</span>   {ifname}",
+    "format-disconnected": "<span font_desc='JetBrainsMono Nerd Font 8'>󰖪</span>   Offline",
+    "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+    "on-click": "$HOME/.config/waybar/scripts/toggle-wifi-popup.sh",
+    "on-click-right": "$HOME/.config/waybar/scripts/toggle-wifi-popup.sh"
+  },
+
+  "hyprland/language": {
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8'>󰌌</span>  {}",
+    "format-en": "US",
+    "format-ru": "RU",
+    "on-click": "hyprctl switchxkblayout all next"
+  },
+
+  "custom/notification": {
+    "format": "  <span font_desc='JetBrainsMono Nerd Font 8'>󰂚</span>  ",
+    "tooltip": false,
+    "on-click": "swaync-client -t -sw"
+  },
+
+  "temperature": {
+    "critical-threshold": 80,
+    "interval": 5,
+    "format": "<span font_desc='JetBrainsMono Nerd Font 8'>󰔏</span> {temperatureC}°",
+    "tooltip": true,
+    "on-click": "kitty --title 'System monitor' -e btop"
+  },
+
+  "custom/power": {
+    "format": "  <span font_desc='JetBrainsMono Nerd Font 8'>󰐥</span>  ",
+    "tooltip": false,
+    "on-click": "hyprctl dispatch global caelestia:session"
+  }
 }
