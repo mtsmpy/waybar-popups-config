@@ -220,6 +220,11 @@ window#waybar {
     padding-left: 8px;
     padding-right: 8px;
 }
+
+#custom-launcher.cachyos {
+    color: #00d4aa;
+    font-size: 15px;
+}
 #custom-notification {
     padding-left: 8px;
     padding-right: 8px;

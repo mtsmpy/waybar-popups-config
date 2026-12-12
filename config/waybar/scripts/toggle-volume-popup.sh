@@ -17,7 +17,7 @@ qs_config="$HOME/.config/quickshell/waybar-popups/shell.qml"
 
 qs --no-duplicate --daemonize --path "$qs_config"
 for _ in {1..30}; do
-    if qs ipc --path "$qs_config" call waybarVolume toggleAt "$local_x" "$local_y" "$output"; then
+    if qs ipc --path "$qs_config" call waybarVolume toggleAt "$local_x" "$local_y" "$output" >/dev/null 2>&1; then
         exit 0
     fi
     sleep 0.1
