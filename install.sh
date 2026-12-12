@@ -14,7 +14,7 @@ if [[ ! -x "$(command -v pacman || true)" ]]; then
     exit 1
 fi
 
-packages=(waybar swaync wlogout swaylock brightnessctl network-manager-applet pavucontrol blueman fuzzel jq ttf-jetbrains-mono-nerd)
+packages=(waybar swaync wlogout swaylock brightnessctl networkmanager network-manager-applet pavucontrol blueman bluez quickshell fuzzel jq python ttf-jetbrains-mono-nerd)
 missing=()
 for package in "${packages[@]}"; do
     pacman -Q "$package" >/dev/null 2>&1 || missing+=("$package")
@@ -39,4 +39,18 @@ for app in waybar swaync wlogout; do
     echo "Instalado: $target_dir"
 done
 
-echo "Listo. En Hyprland puedes iniciar Waybar y SwayNC con: waybar y swaync."
+# Keep the standalone Waybar popup shell isolated from any existing Quickshell setup.
+QUICKSHELL_SOURCE="$ROOT/config/quickshell/waybar-popups"
+QUICKSHELL_TARGET="$CONFIG_HOME/quickshell/waybar-popups"
+if [[ -d "$QUICKSHELL_SOURCE" ]]; then
+    if [[ -e "$QUICKSHELL_TARGET" ]]; then
+        backup="$QUICKSHELL_TARGET.backup-$STAMP"
+        cp -a "$QUICKSHELL_TARGET" "$backup"
+        echo "Copia anterior guardada en: $backup"
+    fi
+    mkdir -p "$(dirname "$QUICKSHELL_TARGET")"
+    cp -a "$QUICKSHELL_SOURCE" "$QUICKSHELL_TARGET"
+    echo "Instalado: $QUICKSHELL_TARGET"
+fi
+
+echo "Listo. Inicia Waybar y SwayNC con: waybar y swaync. Los menús de audio, Bluetooth y Wi-Fi arrancan al pulsar sus módulos."

@@ -4,7 +4,7 @@ Barra Waybar y ventanas de notificaciones y energía (SwayNC y wlogout), empaque
 
 ## Requisitos
 
-El instalador usa `pacman` y `sudo` para instalar los paquetes que falten: `waybar`, `swaync`, `wlogout`, `swaylock`, `brightnessctl`, `network-manager-applet`, `pavucontrol`, `blueman`, `fuzzel`, `jq` y `ttf-jetbrains-mono-nerd`. Se recomienda tener Hyprland y NetworkManager configurados. Los módulos de espacios e idioma de la barra usan Hyprland.
+El instalador usa `pacman` y `sudo` para instalar los paquetes que falten: `waybar`, `swaync`, `wlogout`, `swaylock`, `brightnessctl`, `networkmanager`, `network-manager-applet`, `pavucontrol`, `blueman`, `bluez`, `quickshell`, `fuzzel`, `jq`, `python` y `ttf-jetbrains-mono-nerd`. Se requiere Hyprland y NetworkManager; Bluetooth necesita que el servicio BlueZ esté activo.
 
 ## Instalar
 
@@ -15,9 +15,9 @@ cd waybar-popups-dotfiles
 ./install.sh
 ```
 
-El instalador copia las configuraciones a `~/.config/{waybar,swaync,wlogout}`. Waybar incluye `config` y `config.jsonc` sincronizados para cubrir ambas formas de inicio, además de los scripts del indicador de distribución y los accesos de red, Bluetooth y volumen. Si ya existe alguna carpeta, primero crea una copia con fecha junto a ella. No modifica la configuración de Hyprland ni agrega el inicio automático.
+El instalador copia las configuraciones a `~/.config/{waybar,swaync,wlogout}` y el shell de los menús a `~/.config/quickshell/waybar-popups`, sin reemplazar otra instalación de Quickshell. Waybar incluye `config` y `config.jsonc` sincronizados para cubrir ambas formas de inicio, además de los scripts de los accesos de red, Bluetooth y volumen. Si ya existe alguna carpeta administrada, primero crea una copia con fecha junto a ella. No modifica la configuración de Hyprland ni agrega el inicio automático.
 
-Después de instalar, inicia `waybar` y `swaync` desde tu configuración de Hyprland o una terminal dentro de la sesión. Los accesos de red, Bluetooth y volumen abren ventanas emergentes de Quickshell mediante `qs ipc`; necesitas esos servicios configurados en Quickshell. El botón de energía abre wlogout; requiere `systemd` para las acciones de apagar, reiniciar y suspender. El bloqueo usa swaylock.
+Después de instalar, inicia `waybar` y `swaync` desde tu configuración de Hyprland o una terminal dentro de la sesión. Los menús propios de volumen, Bluetooth y Wi-Fi vienen incluidos y Quickshell se inicia al pulsar el módulo; no hace falta añadir una línea de inicio a Hyprland. Wi-Fi necesita NetworkManager y Bluetooth necesita el servicio BlueZ activo. El botón de energía abre wlogout; requiere `systemd` para las acciones de apagar, reiniciar y suspender. El bloqueo usa swaylock.
 
 ## Descargar como ZIP
 
